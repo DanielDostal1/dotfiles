@@ -1,0 +1,120 @@
+/* Flat, compact charcoal chrome; native navigation and tab behavior. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  :root {
+    --lwt-accent-color: #202020 !important;
+    --lwt-text-color: #e5e5e5 !important;
+    --toolbox-background-color: #202020 !important;
+    --toolbox-background-color-inactive: #202020 !important;
+    --toolbox-background-gradient: none !important;
+    --toolbox-textcolor: #e5e5e5 !important;
+    --toolbox-textcolor-inactive: #cccccc !important;
+    --toolbar-bgcolor: #202020 !important;
+    --toolbar-color: #e5e5e5 !important;
+    --toolbar-field-background-color: #2b2b2b !important;
+    --toolbar-field-color: #e5e5e5 !important;
+    --toolbar-field-focus-background-color: #2b2b2b !important;
+    --toolbar-field-focus-color: #e5e5e5 !important;
+    --toolbar-field-focus-border-color: #888888 !important;
+    --toolbarbutton-hover-background: #383838 !important;
+    --toolbarbutton-active-background: #454545 !important;
+    --tab-selected-bgcolor: #383838 !important;
+    --tab-selected-textcolor: #ffffff !important;
+    --sidebar-background-color: #202020 !important;
+    --sidebar-text-color: #e5e5e5 !important;
+    --focus-outline-color: #aaaaaa !important;
+    --tab-border-radius: 4px !important;
+    --toolbarbutton-border-radius: 4px !important;
+    --border-radius-xsmall: 2px !important;
+    --border-radius-small: 3px !important;
+    --border-radius-medium: 4px !important;
+    --border-radius-large: 5px !important;
+    --sidebar-box-start-start-radius: 4px !important;
+    --sidebar-box-start-end-radius: 4px !important;
+    --lwt-sidebar-highlight-background-color: #383838 !important;
+    --lwt-sidebar-highlight-text-color: #ffffff !important;
+    --color-accent-primary: #aaaaaa !important;
+  }
+
+  #navigator-toolbox,
+  #nav-bar,
+  #PersonalToolbar,
+  #TabsToolbar,
+  #browser,
+  #sidebar,
+  #sidebar-main,
+  #sidebar-box {
+    background: #202020 !important;
+    color: #e5e5e5 !important;
+    box-shadow: none !important;
+  }
+
+  #navigator-toolbox {
+    border-bottom: 1px solid #383838 !important;
+  }
+
+  #urlbar-background {
+    border-radius: 4px !important;
+    box-shadow: none !important;
+  }
+
+  .tab-background {
+    box-shadow: none !important;
+  }
+
+  .tab-background[selected] {
+    background: #383838 !important;
+    border: 1px solid #606060 !important;
+    outline: none !important;
+  }
+
+  #PersonalToolbar {
+    padding-bottom: 5px !important;
+  }
+
+  /* Secondary entry points remain available from Firefox's menus. */
+  :root:not([customizing]) #firefox-view-button,
+  :root:not([customizing]) #fxa-toolbar-menu-button,
+  :root:not([customizing]) #import-button,
+  :root:not([customizing]) #ai-window-toggle,
+  :root:not([customizing]) #smartwindow-group-tabs-button,
+  :root:not([customizing]) #nav-bar toolbarspring {
+    display: none !important;
+  }
+
+}
+
+/* Nova uses a separate accent image for selected tabs, including sidebar tabs. */
+@-moz-document url("chrome://browser/content/browser.xhtml"),
+               url-prefix("chrome://browser/content/sidebar/") {
+  :root {
+    --tab-border-color-accent: image(#606060) !important;
+    --tab-border-color-selected: #606060 !important;
+    --tab-border-color-selected-leading: #606060 !important;
+    --tab-border-color-selected-trailing: #606060 !important;
+    --tab-background-color-selected: #383838 !important;
+    --tab-text-color-selected: #ffffff !important;
+  }
+}
+
+/* Sidebar panels are separate chrome documents. */
+@-moz-document url-prefix("chrome://browser/content/sidebar/"),
+               url-prefix("chrome://browser/content/places/"),
+               url-prefix("chrome://browser/content/syncedtabs/") {
+  :root {
+    --sidebar-background-color: #202020 !important;
+    --sidebar-text-color: #e5e5e5 !important;
+    --background-color-canvas: #202020 !important;
+    --background-color-box: #2b2b2b !important;
+    --color-accent-primary: #aaaaaa !important;
+    --focus-outline-color: #aaaaaa !important;
+    --lwt-sidebar-highlight-background-color: #383838 !important;
+    --lwt-sidebar-highlight-text-color: #ffffff !important;
+    --border-radius-xsmall: 2px !important;
+    --border-radius-small: 3px !important;
+    --border-radius-medium: 4px !important;
+    --border-radius-large: 5px !important;
+    background: #202020 !important;
+    color: #e5e5e5 !important;
+  }
+
+}
