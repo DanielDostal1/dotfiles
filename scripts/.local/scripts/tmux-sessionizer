@@ -5,14 +5,19 @@ SEARCH_PATHS=(
     "$HOME/dev/andis"
     "$HOME/dev/dotnet"
     "$HOME/dev/learning/DotnetUdemy/Reactivities"
+    "$HOME/dev/moments"
     "$HOME/dotfiles"
-    "$HOME/school"
+    "$HOME/school/semestre/"*/
     "$HOME/Downloads"
+    "$HOME/dev/games"
+    "$HOME/dev/learning"
+    "$HOME/projects"
 )
 
 TARGET_PATHS=(
     "$HOME"
     "$HOME/Downloads"
+    "$HOME/dev"
     "$HOME/obsidian-vault"
     "$HOME/obsidian"
     "$HOME/school"
