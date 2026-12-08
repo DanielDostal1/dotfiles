@@ -1,4 +1,6 @@
 add_newline = false
+format = "$directory$git_branch$git_status$cmd_duration$time$line_break$character"
+
 # Minimal Gruvbox Dark Color Scheme
 [character]
 success_symbol = "[❯](#ff8700)"
@@ -29,6 +31,12 @@ renamed = "»"
 [cmd_duration]
 format = " [$duration]($style)"
 style = "#b8bb26"
+
+[time]
+disabled = false
+time_format = "%T"
+format = " [$time]($style)"
+style = "#83a598"
 
 # Disable modules for minimal look
 [aws]
