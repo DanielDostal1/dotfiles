@@ -1,0 +1,11 @@
+// Small, flat text and icons, in the spirit of the original Waybar.
+menubutton.bar-button {
+    --bar-btn-label-color: #eeeeee;
+    --bar-btn-icon-color: #eeeeee;
+    --bar-btn-label-size: 11px;
+}
+
+.workspace-label {
+    font-size: 11px;
+    font-weight: 400;
+}

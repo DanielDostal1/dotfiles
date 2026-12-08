@@ -1,0 +1,76 @@
+# Fixed monochrome theme. Layout and GUI overrides live in runtime.toml.
+[general]
+font-sans = "JetBrains Mono"
+font-mono = "JetBrains Mono"
+
+[styling]
+theme-provider = "wayle"
+scale = 0.9
+rounding = "none"
+
+[styling.palette]
+bg = "#101010"
+surface = "#181818"
+elevated = "#262626"
+fg = "#eeeeee"
+fg-muted = "#999999"
+primary = "#eeeeee"
+red = "#ffffff"
+yellow = "#dddddd"
+green = "#cccccc"
+blue = "#bbbbbb"
+
+[bar]
+scale = 0.85
+bg = "#101010"
+padding = 0.05
+padding-ends = 0.4
+module-gap = 0.35
+rounding = "none"
+shadow = "none"
+border-location = "none"
+button-variant = "basic"
+button-bg-opacity = 0
+button-label-weight = "normal"
+button-label-padding = 0.5
+button-icon-size = 0.7
+button-rounding = "none"
+button-border-location = "none"
+button-group-rounding = "none"
+dropdown-shadow = false
+
+[modules.hyprland-workspaces]
+active-indicator = "underline"
+active-color = "#ffffff"
+occupied-color = "#bbbbbb"
+empty-color = "#666666"
+container-bg-color = "#101010"
+workspace-padding = 0.4
+urgent-show = false
+
+[modules.clock]
+format = "%a %b %d %H:%M"
+
+[modules.keyboard-input]
+format = "{{ alias }}"
+icon-show = true
+
+[modules.keyboard-input.layout-alias-map]
+"English (US)" = "us"
+"Slovak (QWERTY)" = "sk"
+
+[modules.media]
+format = "{{ status_icon }} {{ title }} - {{ artist }}"
+
+[modules.cpu]
+format = "{{ temp_c }}°C"
+temp-sensor = "Package id 0"
+poll-interval-ms = 2000
+
+[modules.notifications]
+popup-shadow = true
+popup-urgency-bar = "none"
+
+[wallpaper]
+engine-enabled = false
+cycling-enabled = false

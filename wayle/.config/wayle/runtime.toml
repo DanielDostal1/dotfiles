@@ -1,0 +1,37 @@
+[bar]
+scale = 1.0
+padding = 0.15000000596046448
+module-gap = 0.44999998807907104
+
+[[bar.layout]]
+monitor = "*"
+show = true
+left = [
+    "dashboard",
+    "hyprland-workspaces",
+]
+center = ["media"]
+right = [
+    "keyboard-input",
+    "volume",
+    "battery",
+    "cpu",
+    "network",
+    "bluetooth",
+    "hyprsunset",
+    "clock",
+    "weather",
+    "notifications",
+]
+
+[modules.clock]
+dropdown-show-seconds = true
+
+[modules.notifications]
+popup-monitor = "DP-3"
+
+[modules.weather]
+location = "Brno"
+
+[osd]
+monitor = "DP-3"
