@@ -13,11 +13,11 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 -- Setup lazy
-require("lazy").setup({
-	spec = {
-		{ import = "plugins" },
-	},
-	checker = { enabled = false }, -- Disable update checks for speed
+	require("lazy").setup({
+		spec = {
+			{ import = "plugins" },
+		},
+		checker = { enabled = false }, -- Disable update checks for speed
 	change_detection = { notify = false },
 	performance = {
 		rtp = {

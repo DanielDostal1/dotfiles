@@ -6,7 +6,6 @@ opt.relativenumber = true     -- Relative line numbers
 opt.wrap = false
 opt.swapfile = false
 opt.backup = false
--- opt.clipboard = "unnamedplus" -- Sync with system clipboard (requires wl-clipboard)
 
 -- Indentation
 opt.tabstop = 4

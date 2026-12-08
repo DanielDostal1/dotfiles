@@ -39,7 +39,7 @@ return {
 	  normal = {
 		  a = { fg = '#333333', bg = '#d65d0e' }, -- Orange accent
 		  b = { fg = '#a89984', bg = '#2b2827' }, -- Gray
-		  c = { fg = '#ebdbb2', bg = '#282828' } -- Default background
+		  c = { fg = '#ebdbb2', bg = '#151515' } -- Default background
 	  },
 	  insert = {
 		  a = { fg = '#282828', bg = '#98971a', gui = 'bold' }, -- Green

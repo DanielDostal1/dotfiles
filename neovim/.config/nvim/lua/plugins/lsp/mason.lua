@@ -13,6 +13,9 @@ return {
 		config = function()
 			local packages = require("plugins.lsp.packages")
 			local utils = require("core.utils")
+			local lsp_packages = vim.tbl_filter(function(package)
+				return not vim.tbl_contains(packages.skip_mason_install or {}, package)
+			end, packages.lsp)
 
 			local packages_linters = {}
 			for _, ft_with_linters in pairs(utils.packages_by_ft_with_toolkits(packages.linters_with_ft)) do
@@ -32,7 +35,7 @@ return {
 
 			require("mason-tool-installer").setup({
 				ensure_installed = utils.merge_tables(
-					packages.lsp,
+					lsp_packages,
 					packages.dap,
 					packages_linters,
 					packages_formatters

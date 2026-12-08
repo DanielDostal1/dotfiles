@@ -23,6 +23,24 @@ vim.keymap.set("n", "<leader>y", '"+y', opts)
 vim.keymap.set("v", "<leader>y", '"+y', opts)
 vim.keymap.set("n", "<leader>Y", '"+Y', opts)
 
+-- Copy the directory relative to where Neovim was opened
+local startup_dir = vim.fn.getcwd()
+vim.keymap.set("n", "<leader>pwd", function()
+	local directory = vim.api.nvim_buf_get_name(0):match("^oil://(.*)") or vim.fn.getcwd()
+	directory = vim.fs.normalize(directory)
+	local base = startup_dir
+	local prefix = ""
+	local relative = vim.fs.relpath(base, directory)
+	while not relative do
+		base = vim.fs.dirname(base)
+		prefix = prefix .. "../"
+		relative = vim.fs.relpath(base, directory)
+	end
+	local path = prefix .. (relative == "." and "" or relative)
+	path = path:gsub("/$", "")
+	vim.fn.setreg("+", path == "" and "." or path)
+end, { desc = "Copy relative working directory", noremap = true, silent = true })
+
 -- Paste from the system clipboard
 vim.keymap.set("n", "<leader>pp", '"+p', opts)
 vim.keymap.set("v", "<leader>pp", '"+p', opts)
@@ -39,7 +57,7 @@ vim.keymap.set("n", "<Left>", ":vertical resize -2<CR>", opts)
 vim.keymap.set("n", "<Right>", ":vertical resize +2<CR>", opts)
 
 -- Toggle line wrapping
-vim.keymap.set("n", "<leader>lw", "<cmd>set wrap!<CR>", opts)
+vim.keymap.set("n", "<leader>lw", "<cmd>set wrap!<CR> <cmd>set linebreak!<CR>", opts)
 
 -- Stay in indent mode
 vim.keymap.set("v", "<", "<gv", opts)
@@ -81,6 +99,6 @@ map_menu("Neovim management", "<leader>nm", {
 	{ text = "Check health", cmd = ":checkhealth" },
 	{ text = "Lazy", cmd = ":Lazy" },
 	{ text = "Mason", cmd = ":Mason" },
-	{ text = "LSP info", cmd = ":LspInfo" },
+	{ text = "LSP info", cmd = ":checkhealth vim.lsp" },
 	{ text = "Conform info", cmd = ":ConformInfo" },
 })

@@ -16,24 +16,45 @@ return {
 	},
 	{
 		"GustavEikaas/easy-dotnet.nvim",
-		dependencies = { "nvim-lua/plenary.nvim", "nvim-telescope/telescope.nvim" },
+		dependencies = {
+			"nvim-lua/plenary.nvim",
+			"nvim-telescope/telescope.nvim",
+			"mfussenegger/nvim-dap",
+		},
 		config = function()
-			require("easy-dotnet").setup()
+			require("easy-dotnet").setup({
+				lsp = { enabled = false },
+				auto_bootstrap_namespace = {
+					type = "file_scoped",
+					enabled = true,
+					use_clipboard_json = {
+						behavior = "prompt", --'auto' | 'prompt' | 'never',
+						register = "+", -- which register to check
+					},
+				},
+			})
 		end,
 	},
-	-- {
-	-- 	"seblyng/roslyn.nvim",
-	-- 	enabled = true,
-	-- 	ft = "cs",
-	-- 	config = function()
-	-- 		vim.lsp.config("roslyn", {
-	-- 			on_attach = function() print "This will run when the server attaches!" end,
-	-- 			settings = {
-	-- 				-- Check settings in https://github.com/seblyng/roslyn.nvim
-	-- 			},
-	-- 		})
-	-- 		local roslyn = require "roslyn"
-	-- 		roslyn.setup()
-	-- 	end,
-	-- },
+	{
+		"seblyng/roslyn.nvim",
+		ft = { "cs", "razor" },
+		init = function()
+			vim.lsp.config("roslyn", {
+				capabilities = require("cmp_nvim_lsp").default_capabilities(),
+				settings = {
+					["csharp|completion"] = {
+						dotnet_show_completion_items_from_unimported_namespaces = true,
+						dotnet_show_name_completion_suggestions = true,
+					},
+					["csharp|code_lens"] = {
+						dotnet_enable_references_code_lens = false,
+						dotnet_enable_tests_code_lens = false,
+					},
+				},
+			})
+		end,
+		opts = {
+			broad_search = true,
+		},
+	},
 }

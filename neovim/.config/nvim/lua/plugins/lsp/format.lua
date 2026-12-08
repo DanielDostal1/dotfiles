@@ -1,6 +1,7 @@
 return {
 	{
 		"stevearc/conform.nvim",
+		cmd = { "ConformInfo" },
 		config = function()
 			-- Formatters installed with Mason, binaries added to $PATH on neovim start
 			local formatters_with_ft = require("plugins.lsp.packages").formatters_with_ft

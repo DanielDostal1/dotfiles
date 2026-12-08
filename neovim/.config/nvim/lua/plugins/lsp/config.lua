@@ -13,8 +13,11 @@ return {
 			local lsp_configurations = require("plugins.lsp.configurations").lsp_configurations
 			local capabilities = require("cmp_nvim_lsp").default_capabilities()
 			local map = require("core.utils").map
+			require("core.hover").setup()
 
-			mason_lspconfig.setup()
+			mason_lspconfig.setup({
+				automatic_enable = { exclude = packages.managed_separately },
+			})
 
 			for _, server in ipairs(packages.lsp) do
 				if not vim.tbl_contains(packages.managed_separately or {}, server) then
@@ -48,7 +51,7 @@ return {
 				signs = false,
 				virtual_text = true,
 				severity_sort = true,
-				float = { border = border, source = true, header = "" },
+				float = { border = "rounded", max_width = 88, source = true, header = "" },
 			})
 
 			-- Keymaps
@@ -59,9 +62,6 @@ return {
 			map("n", "<leader>rn", "<cmd>lua vim.lsp.buf.rename()<cr>")
 			map("n", "<leader>dd", "<cmd>lua vim.diagnostic.open_float()<cr>")
 			map("n", "K", "<cmd>lua vim.lsp.buf.hover()<cr>")
-			-- map("n", "K", function()
-			--     vim.lsp.buf.hover({ border = "rounded" })
-			-- end)
 		end,
 	},
 	{ "j-hui/fidget.nvim", opts = {} },

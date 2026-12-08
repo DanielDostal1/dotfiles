@@ -33,13 +33,27 @@ return {
 				pickers = {
 					find_files = {
 						hidden = true,
-						file_ignore_patterns = { "node_modules", ".git", "postgres%-data", "bin", "obj" },
+						file_ignore_patterns = {
+							"node_modules",
+							".git",
+							"postgres%-data",
+							"bin",
+							"[/\\]obj[/\\]",
+                            ".godot",
+						},
 					},
 					live_grep = {
 						additional_args = function(_)
 							return { "--hidden" }
 						end,
-						file_ignore_patterns = { "node_modules", ".git", "postgres%-data", "bin", "obj" },
+						file_ignore_patterns = {
+							"node_modules",
+							".git",
+							"postgres%-data",
+							"bin",
+							"[/\\]obj[/\\]",
+                            ".godot",
+						},
 					},
 				},
 				extensions = {

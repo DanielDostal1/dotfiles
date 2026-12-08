@@ -70,6 +70,21 @@ return { -- Autocompletion
 				expand = function(args) luasnip.lsp_expand(args.body) end,
 			},
 			completion = { completeopt = "menu,menuone,noinsert" },
+			window = {
+				completion = {
+					border = "rounded",
+					winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder,CursorLine:PmenuSel,Search:None",
+					max_height = 24,
+					scrollbar = true,
+				},
+				documentation = {
+					border = "rounded",
+					winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder",
+					max_width = 88,
+					max_height = 24,
+					scrollbar = true,
+				},
+			},
 
 			-- For an understanding of why these mappings were
 			-- chosen, you will need to read `:help ins-completion`
@@ -136,6 +151,12 @@ return { -- Autocompletion
 			formatting = {
 				fields = { "kind", "abbr", "menu" },
 				format = function(entry, vim_item)
+					if vim.fn.strdisplaywidth(vim_item.abbr) > 48 then
+						while vim.fn.strdisplaywidth(vim_item.abbr) > 47 do
+							vim_item.abbr = vim.fn.strcharpart(vim_item.abbr, 0, vim.fn.strchars(vim_item.abbr) - 1)
+						end
+						vim_item.abbr = vim_item.abbr .. "…"
+					end
 					vim_item.kind = string.format("%s", kind_icons[vim_item.kind])
 					vim_item.menu = ({
 						nvim_lsp = "[LSP]",

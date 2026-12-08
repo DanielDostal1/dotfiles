@@ -1,53 +1,65 @@
 return {
 	{
 		"folke/tokyonight.nvim",
-		lazy = false, -- Load immediately to paint UI
-		priority = 1000, -- Load before all other plugins
+		name = "tokyonight",
+		lazy = false,
+		priority = 1000,
 		config = function()
 			require("tokyonight").setup({
 				transparent = true,
 			})
+
 			vim.cmd.colorscheme("tokyonight")
 		end,
 	},
 	{
-		"MunifTanjim/nui.nvim",
+		"rose-pine/neovim",
+		name = "rose-pine",
+		-- config = function()
+		-- 	vim.cmd("colorscheme rose-pine")
+		-- end,
 	},
-	-- {
-	-- 	"folke/noice.nvim",
-	-- 	event = "VeryLazy",
-	-- 	opts = {
-	-- 		presets = {
-	-- 			bottom_search = true, -- use a classic bottom cmdline for search
-	-- 			-- command_palette = true, -- position the cmdline and popupmenu together
-	-- 			long_message_to_split = true, -- long messages will be sent to a split
-	-- 			inc_rename = false, -- enables an input dialog for inc-rename.nvim
-	-- 			lsp_doc_border = false, -- add a border to hover docs and signature help
-	-- 		},
-	-- 		lsp = {
-	-- 			progress = {
-	-- 				enabled = false,
-	-- 			},
-	-- 		},
-	-- 		notify = {
-	-- 			enabled = false,
-	-- 		},
-	-- 		messages = {
-	-- 			enabled = false,
-	-- 		},
-	-- 	},
-	-- 	dependencies = {
-	-- 		-- if you lazy-load any plugin below, make sure to add proper `module="..."` entries
-	-- 		"MunifTanjim/nui.nvim",
-	-- 		-- OPTIONAL:
-	-- 		--   `nvim-notify` is only needed, if you want to use the notification view.
-	-- 		--   If not available, we use `mini` as the fallback
-	-- 		"rcarriga/nvim-notify",
-	-- 	},
-	-- },
 	{
-		-- Hints keybinds
-		"folke/which-key.nvim",
+		"rebelot/kanagawa.nvim",
+		name = "kanagawa",
+		lazy = false,
+		priority = 1000,
+		-- config = function()
+		-- 	require("kanagawa").setup({
+		-- 		-- transparent = true
+		-- 	})
+		-- 	vim.cmd.colorscheme("kanagawa")
+		-- end,
+	},
+	{
+		"scottmckendry/cyberdream.nvim",
+		lazy = false,
+		priority = 1000,
+	},
+	{
+		"everviolet/nvim",
+		name = "evergarden",
+		priority = 1000,
+		opts = {
+			theme = {
+				variant = "fall", -- 'winter'|'fall'|'spring'|'summer'
+				accent = "green",
+			},
+			editor = {
+				transparent_background = true,
+				-- sign = { color = "none" },
+				-- float = {
+				-- 	color = "mantle",
+				-- 	solid_border = false,
+				-- },
+				-- completion = {
+				-- 	color = "surface0",
+				-- },
+			},
+		},
+	},
+	{
+		"MunifTanjim/nui.nvim",
 	},
 	{
 		-- Highlight todo, notes, etc in comments

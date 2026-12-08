@@ -3,8 +3,8 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 -- Load core modules
-require "bootstrap"
 require "core.options"
+require "bootstrap"
 require "core.keymaps"
 
 

@@ -5,6 +5,11 @@ M.managed_separately = {
 	"ts_ls",
 }
 
+-- LSPs in this list are configured by Neovim, but not installed through Mason.
+M.skip_mason_install = {
+	"gdscript",
+}
+
 -- ! IMPORTANT ! - short names of packgaes
 M.disable_inlayhints = {}
 
@@ -17,7 +22,7 @@ M.lsp = {
 	"bashls",
 
 	-- [ Web dev ]
-	-- "ts_ls",
+	"ts_ls", -- Supplies tsserver for typescript-tools.
 	"html",
 	"cssls",
 	-- 'tailwindcss-language-server'
@@ -48,8 +53,11 @@ M.lsp = {
 	-- [ Database ]
 	"sqlls",
 
-    -- [ AI ]
-    -- "copilot",
+	-- [ AI ]
+	-- "copilot",
+
+	-- [ Godot ]
+	"gdscript",
 }
 
 M.dap = {
@@ -69,11 +77,13 @@ M.linters_with_ft = {
 	typescript = { "eslint" },
 	javascriptreact = { "eslint" },
 	typescriptreact = { "eslint" },
+	gdscript = { toolkit = "gdtoolkit", command = "gdlint" },
 }
 
 -- Check formatters availability at: https://github.com/stevearc/conform.nvim
 M.formatters_with_ft = {
 	lua = { "stylua" },
+	go = { "goimports" },
 	javascript = { "prettier" },
 	typescript = { "prettier" },
 	javascriptreact = { "prettier" },
@@ -87,6 +97,7 @@ M.formatters_with_ft = {
 	-- haskell = { "ormolu" },
 	cs = { "csharpier" },
 	xml = { "xmlformatter" },
+	gdscript = { toolkit = "gdtoolkit", command = "gdformat" },
 }
 
 return M
