@@ -19,6 +19,28 @@ Wayle; Hyprpaper displays the static backgrounds configured in
 The settings GUI is available with `wayle panel settings`. GUI edits take
 precedence over the hand-written theme via `runtime.toml`.
 
+## OpenCode sessions
+
+Wayle runs `~/dev/wayle-opencode/opencode.py` directly. On a new machine,
+restore the standalone `wayle-opencode` project at that path before starting
+Wayle, then run `wayle icons sync` to fetch the Lucide bot icon.
+
+The robot icon before the keyboard layout counts running top-level OpenCode
+sessions. Click for titles, working directories and time since each session
+last became busy. Expand the subagent count under a parent to see its running
+workers and their timers. Idle parents stay visible while their workers run.
+Sessions are sorted by project folder name, newest first
+within each project. Press Escape or click outside on that display to close.
+
+`opencode.py` reads the local `session_v2` table read-only every two
+seconds. `?` means the database is unavailable. The popup refreshes every second.
+One watcher keeps the popup ready for all displays. Clicks toggle it via
+`gdbus` on the session bus (`local.wayle.OpenCode`).
+The popup reads the configured Wayle palette, fonts, text scale and rounding
+at startup and when `config.toml` or `runtime.toml` changes.
+It uses Python 3.11+, PyGObject (`python-gobject`), GTK 4.16+, `gtk4-layer-shell` and
+Hyprland's `hyprctl`. No web server is required.
+
 ## Notification and OSD display
 
 `panel.sh` requires `bubblewrap` and hides `/dev/input` from Wayle so its raw

@@ -51,6 +51,15 @@ urgent-show = false
 [modules.clock]
 format = "%a %b %d %H:%M"
 
+[[modules.custom]]
+id = "opencode"
+icon-name = "ld-bot-symbolic"
+mode = "watch"
+restart-policy = "on-exit"
+command = 'GSK_RENDERER=cairo exec python3 "$HOME/dev/wayle-opencode/opencode.py"'
+tooltip-format = "Running OpenCode sessions (excluding subagents)"
+left-click = 'gdbus call --session -d local.wayle.OpenCode -o / -m org.gtk.Actions.Activate toggle "[]" "{}"'
+
 [modules.keyboard-input]
 format = "{{ alias }}"
 icon-show = true

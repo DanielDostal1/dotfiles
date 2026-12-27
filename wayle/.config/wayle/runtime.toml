@@ -12,6 +12,7 @@ left = [
 ]
 center = ["media"]
 right = [
+    "custom-opencode",
     "keyboard-input",
     "volume",
     "battery",
